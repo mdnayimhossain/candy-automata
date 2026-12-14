@@ -11,9 +11,19 @@
 <body>
   <main>
     <header>
-      <h1>Regex to Automata</h1>
-      <p class="lede">Type a regular expression. See its NFA, its DFA and its minimal DFA, then test strings one symbol at a time.</p>
+      <h1>Formal Languages &amp; Automata Studio</h1>
+      <p class="lede">Interactive toolkit for Regex, NFA ↔ DFA, State Elimination, CFG Normalization (CNF/GNF), PDA, Turing Machine, and Pumping Lemma.</p>
     </header>
+
+    <nav class="tabs" aria-label="Course modules">
+      <button type="button" class="tab-btn active" data-tab="tab-regex">Regex → NFA → DFA</button>
+      <button type="button" class="tab-btn" data-tab="tab-nfa-dfa">NFA ↔ DFA &amp; Regex</button>
+      <button type="button" class="tab-btn" data-tab="tab-cfg">CFG &amp; Normalization (CNF/GNF)</button>
+      <button type="button" class="tab-btn" data-tab="tab-pda-tm">PDA &amp; Turing Machine</button>
+      <button type="button" class="tab-btn" data-tab="tab-theory">Pumping Lemma &amp; Hierarchy</button>
+    </nav>
+
+    <div id="tab-regex" class="tab-panel">
 
     <section id="build" aria-labelledby="regexLabel">
       <label id="regexLabel" for="regex">Regular expression</label>
@@ -73,6 +83,157 @@
         <p class="hint">The states that are active at the current step are shaded in all three graphs.</p>
       </section>
     </div>
+    </div>
+
+    <!-- Tab 2: NFA <-> DFA & DFA -> Regex -->
+    <div id="tab-nfa-dfa" class="tab-panel" hidden>
+      <section class="card">
+        <h2>NFA ↔ DFA &amp; State Elimination</h2>
+        <p class="hint">Define an automaton below, then convert NFA → DFA (Subset Construction), DFA → NFA, or DFA → Regular Expression (State Elimination).</p>
+        <label for="ndPreset">Load preset</label>
+        <select id="ndPreset" class="styled-select">
+          <option value="nfa_ends_ab">NFA: Strings ending in "ab"</option>
+          <option value="nfa_epsilon">ε-NFA: With epsilon transitions</option>
+          <option value="dfa_even_a">DFA: Even number of a's</option>
+        </select>
+        <div class="grid-2">
+          <div>
+            <label for="ndStates">States (comma-separated)</label>
+            <input id="ndStates" type="text" value="q0, q1, q2">
+            <label for="ndAlpha">Alphabet (comma-separated)</label>
+            <input id="ndAlpha" type="text" value="a, b">
+            <label for="ndStart">Start state</label>
+            <input id="ndStart" type="text" value="q0">
+            <label for="ndAccept">Accept states (comma-separated)</label>
+            <input id="ndAccept" type="text" value="q2">
+          </div>
+          <div>
+            <label for="ndTrans">Transitions (state, symbol -> target1, target2)</label>
+            <textarea id="ndTrans" class="code-input"></textarea>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="btnNfaToDfa" type="button">NFA → DFA</button>
+          <button id="btnDfaToNfa" type="button" class="plain">DFA → NFA</button>
+          <button id="btnDfaToRegex" type="button" class="plain">DFA → Regex</button>
+        </div>
+        <pre id="ndOutput" class="output-box">Click a conversion button above to see the result.</pre>
+      </section>
+    </div>
+
+    <!-- Tab 3: CFG & Normalization -->
+    <div id="tab-cfg" class="tab-panel" hidden>
+      <section class="card">
+        <h2>Context-Free Grammar (CFG) &amp; Normalization</h2>
+        <p class="hint">Eliminate left recursion, apply left factoring, normalize to Chomsky Normal Form (CNF) or Greibach Normal Form (GNF), and test string membership with CYK.</p>
+        <label for="cfgPreset">Load preset grammar</label>
+        <select id="cfgPreset" class="styled-select">
+          <option value="balanced">Balanced a^n b^n (S -> a S b | ε)</option>
+          <option value="expr">Arithmetic Expressions (Left Recursive)</option>
+          <option value="cnf_sample">Sample CFG for CYK</option>
+          <option value="left_factor">Common Prefix (Left Factoring)</option>
+        </select>
+        <label for="cfgInput">Productions (one per line, use | for alternatives, ε for epsilon)</label>
+        <textarea id="cfgInput" class="code-input"></textarea>
+        <div class="controls">
+          <button id="btnCNF" type="button">Convert to CNF</button>
+          <button id="btnGNF" type="button" class="plain">Convert to GNF</button>
+          <button id="btnLeftRec" type="button" class="plain">Eliminate Left Recursion</button>
+          <button id="btnLeftFactor" type="button" class="plain">Left Factoring</button>
+        </div>
+        <pre id="cfgOutput" class="output-box">Select a normalization operation above.</pre>
+        <h3 style="margin-top:24px;">CYK Membership Test (via CNF)</h3>
+        <div class="row">
+          <input id="cykStr" type="text" value="aabb" placeholder="String to test (e.g. aabb)">
+          <button id="btnCYK" type="button">Check String (CYK)</button>
+        </div>
+        <p id="cykResult"></p>
+      </section>
+    </div>
+
+    <!-- Tab 4: PDA & Turing Machine -->
+    <div id="tab-pda-tm" class="tab-panel" hidden>
+      <div class="grid-2">
+        <section class="card">
+          <h2>Pushdown Automaton (PDA)</h2>
+          <label for="pdaPreset">Preset</label>
+          <select id="pdaPreset" class="styled-select">
+            <option value="anbn">L = { a^n b^n | n ≥ 1 }</option>
+            <option value="parens">Balanced Parentheses ()</option>
+          </select>
+          <label for="pdaRules">Rules (q, read, pop -> nextQ, push)</label>
+          <textarea id="pdaRules" class="code-input"></textarea>
+          <div class="row">
+            <input id="pdaInput" type="text" value="aaabbb">
+            <button id="btnRunPda" type="button">Run PDA</button>
+          </div>
+          <pre id="pdaOutput" class="output-box">Click "Run PDA" to trace stack execution.</pre>
+        </section>
+
+        <section class="card">
+          <h2>Turing Machine (TM)</h2>
+          <label for="tmPreset">Preset</label>
+          <select id="tmPreset" class="styled-select">
+            <option value="binary_inc">Binary Incrementer (+1)</option>
+            <option value="anbn_tm">Decider for { 0^n 1^n }</option>
+          </select>
+          <label for="tmRules">Rules (q, read -> nextQ, write, L|R)</label>
+          <textarea id="tmRules" class="code-input"></textarea>
+          <div class="row">
+            <input id="tmInput" type="text" value="1011">
+            <button id="btnRunTm" type="button">Run TM</button>
+          </div>
+          <div id="tmTapeStrip" class="tape-strip"></div>
+          <pre id="tmOutput" class="output-box">Click "Run TM" to simulate the tape.</pre>
+        </section>
+      </div>
+    </div>
+
+    <!-- Tab 5: Pumping Lemma & Chomsky Hierarchy -->
+    <div id="tab-theory" class="tab-panel" hidden>
+      <section class="card">
+        <h2>Pumping Lemma Explorer</h2>
+        <div class="grid-2">
+          <div>
+            <label for="pumpLang">Language</label>
+            <select id="pumpLang" class="styled-select">
+              <option value="anbn">L = { a^n b^n | n ≥ 0 } (Non-Regular)</option>
+              <option value="ww">L = { ww | w ∈ {a,b}* } (Non-Context-Free)</option>
+              <option value="anbncn">L = { a^n b^n c^n | n ≥ 1 } (Non-Context-Free)</option>
+            </select>
+          </div>
+          <div class="row" style="align-items:flex-end;">
+            <div>
+              <label for="pumpP">Pumping length (p)</label>
+              <input id="pumpP" type="text" value="3" style="width:90px;">
+            </div>
+            <div>
+              <label for="pumpI">Pump exponent (i)</label>
+              <input id="pumpI" type="text" value="2" style="width:90px;">
+            </div>
+            <button id="btnPump" type="button">Test Pumping</button>
+          </div>
+        </div>
+        <div id="pumpOutput" class="output-box">Choose a language and click "Test Pumping".</div>
+      </section>
+
+      <section class="card">
+        <h2>Chomsky Hierarchy &amp; Closure Properties</h2>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Language Class</th><th>Automaton</th><th>Grammar</th><th>Closed Under</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Type 3</td><td>Regular</td><td>DFA / NFA</td><td>Right/Left Linear</td><td>Union, Concat, Kleene *, Intersection, Complement, Reversal</td></tr>
+              <tr><td>Type 2</td><td>Context-Free (CFL)</td><td>PDA</td><td>CFG (CNF / GNF)</td><td>Union, Concat, Kleene *, Reversal (NOT Intersection/Complement)</td></tr>
+              <tr><td>Type 1</td><td>Context-Sensitive (CSL)</td><td>LBA</td><td>CSG</td><td>Union, Concat, Kleene +, Intersection, Complement</td></tr>
+              <tr><td>Type 0</td><td>Recursively Enumerable</td><td>Turing Machine</td><td>Unrestricted</td><td>Union, Concat, Kleene *, Intersection (NOT Complement)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -86,5 +247,9 @@
   <script src="js/dfa.js"></script>
   <script src="js/graph.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/nfa-dfa.js"></script>
+  <script src="js/cfg.js"></script>
+  <script src="js/pda-tm.js"></script>
+  <script src="js/theory.js"></script>
 </body>
 </html>

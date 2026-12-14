@@ -1,41 +1,34 @@
-/* All text in this project uses Times New Roman. */
+/* Modern Formal Languages & Automata Studio */
 :root {
-  --paper: #fdfdfb;
-  --rule: #e1ebf5;
-  --ink: #1a2740;
-  --muted: #4d5a72;
-  --margin: #c2453b;
-  --mark: #ffe58a;
-  --font: "Times New Roman", Times, serif;
+  --paper: #f1f5f9;
+  --card: #ffffff;
+  --rule: #cbd5e1;
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --mark: #fef08a;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
 
-html { font-family: var(--font); font-size: 19px; }
+html { font-family: var(--font); font-size: 17px; }
 
 body {
   margin: 0;
   font-family: var(--font);
   color: var(--ink);
-  background-color: var(--paper);
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
-  line-height: 32px;
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #ecfeff 100%);
+  min-height: 100vh;
+  line-height: 1.6;
 }
 
-/* The red margin line of a notebook page. */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0; bottom: 0; left: 64px;
-  width: 2px;
-  background: var(--margin);
-  opacity: .55;
-  pointer-events: none;
-}
+input, button, textarea, select, table { font-family: var(--font); }
+svg text { font-family: var(--font); }
 
-input, button, textarea, select, svg text, table { font-family: var(--font); }
-
-main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 0 96px; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; }
 
 h1 { font-size: 2.6rem; line-height: 64px; margin: 0; font-weight: 700; }
 h2 { font-size: 1.5rem; line-height: 32px; margin: 64px 0 0; font-weight: 700; }
@@ -150,3 +143,118 @@ footer a { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Tabs & Course Modules */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.tab-btn {
+  height: auto;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: #f8fafc;
+}
+
+.tab-btn.active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.tab-panel[hidden] { display: none; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+textarea.code-input, select.styled-select {
+  width: 100%;
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #f8fafc;
+  border: 1.5px solid var(--rule);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+textarea.code-input { min-height: 130px; resize: vertical; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.output-box {
+  background: #f8fafc;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.tape-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0;
+  font-family: var(--mono);
+}
+
+.tape-cell {
+  min-width: 34px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.tape-cell.head {
+  border-color: var(--accent);
+  background: #dbeafe;
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: var(--ink);
+}
+.badge.ok { background: #dcfce7; color: #166534; }
+.badge.no { background: #fee2e2; color: #991b1b; }
