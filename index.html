@@ -17,6 +17,7 @@
 
     <nav class="tabs" aria-label="Course modules">
       <button type="button" class="tab-btn active" data-tab="tab-regex">Regex → NFA → DFA</button>
+      <button type="button" class="tab-btn" data-tab="tab-solver">Image &amp; Text Solver</button>
       <button type="button" class="tab-btn" data-tab="tab-nfa-dfa">NFA ↔ DFA &amp; Regex</button>
       <button type="button" class="tab-btn" data-tab="tab-cfg">CFG &amp; Normalization (CNF/GNF)</button>
       <button type="button" class="tab-btn" data-tab="tab-pda-tm">PDA &amp; Turing Machine</button>
@@ -83,6 +84,28 @@
         <p class="hint">The states that are active at the current step are shaded in all three graphs.</p>
       </section>
     </div>
+    </div>
+
+    <!-- Tab: Image & Text Solver -->
+    <div id="tab-solver" class="tab-panel" hidden>
+      <section class="card">
+        <h2>Image &amp; Text Problem Solver</h2>
+        <p class="hint">Upload a picture (screenshot/photo) of a Regex, CFG, or Automata problem, or type/paste it below to get an exact mathematical solution.</p>
+        <div class="grid-2">
+          <div>
+            <label for="solverImage">Upload Picture (PNG, JPG, WebP)</label>
+            <input id="solverImage" type="file" accept="image/*" style="margin-bottom:12px;">
+            <p id="ocrStatus" class="hint"></p>
+            <img id="solverPreview" alt="Uploaded problem preview" hidden style="max-width:100%; border-radius:8px; border:1px solid var(--rule); margin-bottom:12px;">
+          </div>
+          <div>
+            <label for="solverText">Problem Text (auto-filled from image, or type directly)</label>
+            <textarea id="solverText" class="code-input" placeholder="Examples:&#10;(a|b)*abb&#10;S -> a S b | ε&#10;q0, a -> q0, q1"></textarea>
+            <button id="btnSolve" type="button">Solve Exact Problem</button>
+          </div>
+        </div>
+        <pre id="solverOutput" class="output-box" style="margin-top:16px;">Upload an image or enter a problem above and click "Solve Exact Problem".</pre>
+      </section>
     </div>
 
     <!-- Tab 2: NFA <-> DFA & DFA -> Regex -->
@@ -250,6 +273,8 @@
   <script src="js/nfa-dfa.js"></script>
   <script src="js/cfg.js"></script>
   <script src="js/pda-tm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="js/theory.js"></script>
+  <script src="js/solver.js"></script>
 </body>
 </html>
