@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="MD. Nayim Hossain">
+  <meta name="description" content="Type a regular expression and see its NFA, DFA and minimal DFA, then test strings step by step.">
+  <title>Regex to Automata</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Regex to Automata</h1>
+      <p class="lede">Type a regular expression. See its NFA, its DFA and its minimal DFA, then test strings one symbol at a time.</p>
+    </header>
+
+    <section id="build" aria-labelledby="regexLabel">
+      <label id="regexLabel" for="regex">Regular expression</label>
+      <div class="row">
+        <input id="regex" type="text" value="(a|b)*abb" spellcheck="false" autocomplete="off" autocapitalize="off">
+        <button id="buildBtn" type="button">Build automata</button>
+      </div>
+      <p class="hint">Use <b>|</b> for union, <b>*</b> <b>+</b> <b>?</b> for repeats, <b>( )</b> for grouping, <b>\</b> to write an operator as a symbol, and <b>ε</b> for the empty string.</p>
+      <div class="examples" id="examples" aria-label="Example expressions"></div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <div id="out" hidden>
+      <section>
+        <h2>Postfix form</h2>
+        <p>The pattern is rewritten with an explicit concatenation dot (·) and then converted to postfix, which Thompson's construction reads from left to right.</p>
+        <p id="postfix" class="postfix"></p>
+      </section>
+
+      <section>
+        <h2>NFA by Thompson's construction</h2>
+        <p id="nfaInfo"></p>
+        <div class="panel"><svg id="nfaSvg" role="img" aria-label="NFA graph"></svg></div>
+        <div id="nfaTable" class="tablewrap"></div>
+      </section>
+
+      <section>
+        <h2>DFA by subset construction</h2>
+        <p id="dfaInfo"></p>
+        <div class="panel"><svg id="dfaSvg" role="img" aria-label="DFA graph"></svg></div>
+        <div id="dfaTable" class="tablewrap"></div>
+      </section>
+
+      <section>
+        <h2>Minimal DFA</h2>
+        <p id="minInfo"></p>
+        <div class="panel"><svg id="minSvg" role="img" aria-label="Minimal DFA graph"></svg></div>
+        <div id="minTable" class="tablewrap"></div>
+      </section>
+
+      <section aria-labelledby="testHeading">
+        <h2 id="testHeading">Test a string</h2>
+        <label for="testStr">String to test (leave empty to test the empty string)</label>
+        <div class="row">
+          <input id="testStr" type="text" value="aabb" spellcheck="false" autocomplete="off" autocapitalize="off">
+          <button id="testBtn" type="button">Start test</button>
+        </div>
+        <div class="tape" id="tape" aria-live="polite"></div>
+        <div class="controls">
+          <button id="resetBtn" type="button" class="plain">Reset</button>
+          <button id="backBtn" type="button" class="plain">Back</button>
+          <button id="nextBtn" type="button" class="plain">Next symbol</button>
+          <button id="runBtn" type="button" class="plain">Run all</button>
+        </div>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
+        <div id="stepTable" class="tablewrap"></div>
+        <p class="hint">The states that are active at the current step are shaded in all three graphs.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Owner: <b>MD. Nayim Hossain</b></p>
+    <p>Phone: <a href="tel:+8801642470613">01642-470613</a></p>
+    <p>E-mail: <a href="mailto:md.nayimhossain.me.bd@gmail.com">md.nayimhossain.me.bd@gmail.com</a></p>
+  </footer>
+
+  <script src="js/regex.js"></script>
+  <script src="js/nfa.js"></script>
+  <script src="js/dfa.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

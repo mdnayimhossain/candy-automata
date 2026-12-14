@@ -1,0 +1,11 @@
+{
+  "name": "regex-automata-visualizer",
+  "version": "1.0.0",
+  "description": "Regex to NFA (Thompson), DFA (subset construction) and minimal DFA, with a step-by-step string tester.",
+  "author": "MD. Nayim Hossain <md.nayimhossain.me.bd@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node tests/test.js"
+  }
+}
