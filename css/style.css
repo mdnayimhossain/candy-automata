@@ -1,32 +1,66 @@
-/* Modern Formal Languages & Automata Studio */
+/* Candy Automata — Times New Roman & Animated Candy Theme */
 :root {
-  --paper: #f1f5f9;
-  --card: #ffffff;
-  --rule: #cbd5e1;
-  --ink: #0f172a;
-  --muted: #475569;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --paper: #fff7fb;
+  --card: rgba(255, 255, 255, 0.92);
+  --rule: #f3d1e6;
+  --ink: #2b193d;
+  --muted: #6b4c7a;
+  --accent: #d946ef;
+  --accent-hover: #c026d3;
   --mark: #fef08a;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font: "Times New Roman", Times, serif;
+  --mono: "Times New Roman", Times, serif;
 }
 
 * { box-sizing: border-box; }
 
-html { font-family: var(--font); font-size: 17px; }
+html { font-family: var(--font); font-size: 18px; }
+
+@keyframes candyBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 body {
   margin: 0;
   font-family: var(--font);
   color: var(--ink);
-  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #ecfeff 100%);
+  background: linear-gradient(125deg, #ffe4f2 0%, #fff7d6 35%, #e0f7fa 70%, #f3e8ff 100%);
+  background-size: 250% 250%;
+  animation: candyBg 16s ease infinite;
   min-height: 100vh;
   line-height: 1.6;
 }
 
-input, button, textarea, select, table { font-family: var(--font); }
+input, button, textarea, select, table, pre, code { font-family: var(--font); }
 svg text { font-family: var(--font); }
+
+.tab-panel:not([hidden]) {
+  animation: fadeSlideIn 0.3s ease-out;
+}
+
+.card, section {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(217, 70, 239, 0.1);
+}
+
+button, .tab-btn {
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:active, .tab-btn:active {
+  transform: scale(0.97);
+}
 
 main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; }
 
