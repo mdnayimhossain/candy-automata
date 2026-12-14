@@ -63,3 +63,34 @@
     window.initTheoryModule?.();
   });
 })();
+
+// Auto-scroll smoothly to output when action buttons are clicked
+document.addEventListener('DOMContentLoaded', () => {
+  const scrollMap = [
+    ['buildBtn', 'out'],
+    ['testBtn', 'verdict'],
+    ['btnSolve', 'solverOutput'],
+    ['btnNfaToDfa', 'ndOutput'],
+    ['btnDfaToNfa', 'ndOutput'],
+    ['btnDfaToRegex', 'ndOutput'],
+    ['btnCNF', 'cfgOutput'],
+    ['btnGNF', 'cfgOutput'],
+    ['btnLeftRec', 'cfgOutput'],
+    ['btnLeftFactor', 'cfgOutput'],
+    ['btnCYK', 'cykResult'],
+    ['btnRunPda', 'pdaOutput'],
+    ['btnRunTm', 'tmTapeStrip'],
+    ['btnPump', 'pumpOutput']
+  ];
+
+  for (const [btnId, targetId] of scrollMap) {
+    document.getElementById(btnId)?.addEventListener('click', () => {
+      setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el && !el.hidden) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }, 60);
+    });
+  }
+});
