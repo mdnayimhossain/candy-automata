@@ -72,7 +72,7 @@ header {
 header h1 {
   font-size: 3rem;
   margin: 0 0 8px;
-  background: linear-gradient(90deg, #db2777, #9333ea, #0284c7);
+  background: linear-gradient(90deg, #ea580c, #e11d48, #7c3aed);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
